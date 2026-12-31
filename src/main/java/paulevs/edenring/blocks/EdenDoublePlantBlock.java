@@ -2,8 +2,8 @@ package paulevs.edenring.blocks;
 
 import com.google.common.collect.Lists;
 import com.google.common.collect.Maps;
-import net.fabricmc.api.EnvType;
-import net.fabricmc.api.Environment;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
 import net.minecraft.client.renderer.block.model.BlockModel;
 import net.minecraft.client.resources.model.ModelResourceLocation;
 import net.minecraft.client.resources.model.UnbakedModel;
@@ -36,7 +36,7 @@ import java.util.Map;
 import java.util.Optional;
 
 public class EdenDoublePlantBlock extends BaseDoublePlantBlock implements RuntimeBlockModelProvider {
-	@Environment(EnvType.CLIENT)
+	@OnlyIn(Dist.CLIENT)
 	public @Nullable BlockModel getBlockModel(ResourceLocation blockId, BlockState blockState) {
 		String modId = blockId.getNamespace();
 		String name = blockId.getPath() + (blockState.getValue(TOP) ? "_top" : "_bottom");
@@ -48,7 +48,7 @@ public class EdenDoublePlantBlock extends BaseDoublePlantBlock implements Runtim
 	}
 
 	@Override
-	@Environment(EnvType.CLIENT)
+	@OnlyIn(Dist.CLIENT)
 	public UnbakedModel getModelVariant(ModelResourceLocation stateId, BlockState blockState, Map<ResourceLocation, UnbakedModel> modelCache) {
 		String modId = stateId.id().getNamespace();
 		String name = stateId.id().getPath();
@@ -64,7 +64,7 @@ public class EdenDoublePlantBlock extends BaseDoublePlantBlock implements Runtim
 		return model.build();
 	}
 
-	@Environment(EnvType.CLIENT)
+	@OnlyIn(Dist.CLIENT)
 	public BlockModel getItemModel(ResourceLocation itemID) {
 		return  ModelsHelper.createBlockItem(EdenRing.makeID(itemID.getPath() + "_top"));
 	}

@@ -1,8 +1,7 @@
 package paulevs.edenring.registries;
 
 import com.google.common.collect.Maps;
-import net.fabricmc.fabric.api.object.builder.v1.block.FabricBlockSettings;
-import net.fabricmc.fabric.api.registry.TillableBlockRegistry;
+import com.mojang.datafixers.util.Pair;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.BlockTags;
@@ -179,14 +178,16 @@ public class EdenBlocks {
 				}
 			});
 		});
+	}
 
+	public static void finishInitialization() {
 		EdenBlocks.getModBlocks().forEach(block -> {
 			if (block instanceof BaseLeavesBlock) {
 				ComposterAPI.allowCompost(0.3F, block);
 			}
 			else if (block instanceof GrassBlock) {
 				ShovelAPI.addShovelBehaviour(block, Blocks.DIRT_PATH.defaultBlockState());
-				TillableBlockRegistry.register(block, HoeItem::onlyIfAirAbove, Blocks.FARMLAND.defaultBlockState());
+				HoeItem.TILLABLES.put(block, Pair.of(HoeItem::onlyIfAirAbove, HoeItem.changeIntoState(Blocks.FARMLAND.defaultBlockState())));
 			}
 			else if (block instanceof BonemealableBlock) {
 				if (block.asItem() != Items.AIR) {

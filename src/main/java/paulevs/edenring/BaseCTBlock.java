@@ -2,8 +2,8 @@ package paulevs.edenring;
 
 import com.google.common.collect.Maps;
 import com.mojang.math.Transformation;
-import net.fabricmc.api.EnvType;
-import net.fabricmc.api.Environment;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
 import net.minecraft.client.renderer.block.model.BlockModel;
 import net.minecraft.client.resources.model.ModelResourceLocation;
 import net.minecraft.client.resources.model.UnbakedModel;
@@ -78,7 +78,7 @@ public class BaseCTBlock extends BaseBlock implements RenderLayerProvider, Runti
 		return side.is(this);
 	}
 
-	@Environment(EnvType.CLIENT)
+	@OnlyIn(Dist.CLIENT)
 	public UnbakedModel getModelVariant(ModelResourceLocation stateId, BlockState blockState, Map<ResourceLocation, UnbakedModel> modelCache) {
 		BlockState def = defaultBlockState();
 		String modID = stateId.id().getNamespace();
@@ -195,7 +195,7 @@ public class BaseCTBlock extends BaseBlock implements RenderLayerProvider, Runti
 		return builder.build();
 	}
 	
-	@Environment(EnvType.CLIENT)
+	@OnlyIn(Dist.CLIENT)
 	protected void appendCentralModel(ResourceLocation stateId, MultiPartBuilder builder, ResourceLocation keyCube, Map<ResourceLocation, UnbakedModel> modelCache) {
 		builder.part(keyCube).add();
 	}

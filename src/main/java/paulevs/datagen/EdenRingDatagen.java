@@ -1,18 +1,16 @@
 package paulevs.datagen;
 
-import net.fabricmc.fabric.api.datagen.v1.DataGeneratorEntrypoint;
-import net.fabricmc.fabric.api.datagen.v1.FabricDataGenerator;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.core.RegistrySetBuilder;
 import org.betterx.wover.core.api.ModCore;
 import org.betterx.wover.datagen.api.PackBuilder;
 import org.betterx.wover.datagen.api.WoverDataGenEntryPoint;
-import paulevs.datagen.recipes.EdenRingBlockLootTableProvider;
+import org.betterx.wover.datagen.api.provider.AutoBlockLootProvider;
 import paulevs.datagen.recipes.EdenRingRecipeDataProvider;
 import paulevs.datagen.worldgen.EdenRingBiomesDataProvider;
 import paulevs.datagen.worldgen.EdenRingFeaturesDataProvider;
 import paulevs.edenring.EdenRing;
 
-public class EdenRingDatagen extends WoverDataGenEntryPoint implements DataGeneratorEntrypoint {
+public class EdenRingDatagen extends WoverDataGenEntryPoint {
     @Override
     protected ModCore modCore() {
         return EdenRing.C;
@@ -27,15 +25,13 @@ public class EdenRingDatagen extends WoverDataGenEntryPoint implements DataGener
         globalPack.addProvider(EdenRingBlockTagDataProvider::new);
         globalPack.addProvider(EdenRingItemTagDataProvider::new);
         globalPack.addProvider(EdenRingModelProvider::new);
-        globalPack.callOnInitializeDatapack(this::onInitializeDatapack);
+        globalPack.addProvider(modCore -> (output, registries, existingFileHelper) ->
+                new EdenRingRecipeDataProvider(output, registries));
+        globalPack.addProvider(AutoBlockLootProvider::new);
     }
 
-    private void onInitializeDatapack(
-            FabricDataGenerator fabricDataGenerator,
-            FabricDataGenerator.Pack pack,
-            ResourceLocation location
-    ) {
-        pack.addProvider(EdenRingRecipeDataProvider::new);
-        pack.addProvider(EdenRingBlockLootTableProvider::new);
+    @Override
+    protected void onBuildRegistry(RegistrySetBuilder registryBuilder) {
+        super.onBuildRegistry(registryBuilder);
     }
 }

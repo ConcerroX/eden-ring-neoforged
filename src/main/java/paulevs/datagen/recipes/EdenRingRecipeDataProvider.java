@@ -1,10 +1,9 @@
 package paulevs.datagen.recipes;
 
-import net.fabricmc.fabric.api.datagen.v1.provider.FabricRecipeProvider;
+import net.minecraft.data.PackOutput;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeOutput;
-
-import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
+import net.minecraft.data.recipes.RecipeProvider;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.recipes.SimpleCookingRecipeBuilder;
 import net.minecraft.resources.ResourceLocation;
@@ -25,13 +24,13 @@ import static net.minecraft.world.item.Items.*;
 
 import java.util.concurrent.CompletableFuture;
 
-public class EdenRingRecipeDataProvider extends FabricRecipeProvider {
-    public EdenRingRecipeDataProvider(FabricDataOutput output, CompletableFuture<HolderLookup.Provider> future) {
+public class EdenRingRecipeDataProvider extends RecipeProvider {
+    public EdenRingRecipeDataProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> future) {
         super(output, future);
     }
 
     @Override
-    public void buildRecipes(RecipeOutput output) {
+    protected void buildRecipes(RecipeOutput output, HolderLookup.Provider lookup) {
 
         shaped(RecipeCategory.MISC, EdenBlocks.GRAVILITE_BLOCK)
                 .define('#', EdenBlocks.GRAVILITE_SHARDS)
@@ -110,12 +109,12 @@ public class EdenRingRecipeDataProvider extends FabricRecipeProvider {
         shapeless(RecipeCategory.DECORATIONS, YELLOW_DYE)
                 .requires(EdenBlocks.GOLDEN_GRASS)
                 .unlockedBy("has_golden_grass", has(EdenBlocks.GOLDEN_GRASS))
-                .save(output);
+                .save(output, EdenRing.makeID("yellow_dye"));
 
         shapeless(RecipeCategory.DECORATIONS, MAGENTA_DYE)
                 .requires(EdenBlocks.VIOLUM)
                 .unlockedBy("has_violum", has(EdenBlocks.VIOLUM))
-                .save(output);
+                .save(output, EdenRing.makeID("magenta_dye"));
 
         shaped(RecipeCategory.MISC, EdenBlocks.GRAVITY_COMPRESSOR)
                 .define('#', EdenBlocks.GRAVILITE_BLOCK)
@@ -133,7 +132,7 @@ public class EdenRingRecipeDataProvider extends FabricRecipeProvider {
                 .define('#', EdenItems.LIMPHIUM_LEAF_DRYED)
                 .pattern("###")
                 .unlockedBy("has_dried_limphium_leaf", has(EdenItems.LIMPHIUM_LEAF_DRYED))
-                .save(output);
+                .save(output, EdenRing.makeID("paper"));
 
 
         log = EdenBlocks.BRAIN_TREE_MATERIAL.getBlock(WoodenComplexMaterial.BLOCK_LOG);

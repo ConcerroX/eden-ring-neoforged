@@ -1,7 +1,7 @@
 package paulevs.edenring.blocks.entities;
 
-import net.fabricmc.api.EnvType;
-import net.fabricmc.api.Environment;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.BlockPos.MutableBlockPos;
 import net.minecraft.resources.ResourceKey;
@@ -38,10 +38,10 @@ public class EdenPortalBlockEntity extends BlockEntity {
 	private AABB box;
 	
 	public EdenPortalBlockEntity(BlockPos blockPos, BlockState blockState) {
-		super(EdenBlockEntities.EDEN_PORTAL, blockPos, blockState);
+		super(EdenBlockEntities.EDEN_PORTAL.get(), blockPos, blockState);
 	}
 	
-	@Environment(EnvType.CLIENT)
+	@OnlyIn(Dist.CLIENT)
 	public static <T extends BlockEntity> void clientTick(Level level, BlockPos blockPos, BlockState state, T entity) {
 		if (entity == null || !(entity instanceof EdenPortalBlockEntity)) {
 			return;
@@ -49,7 +49,7 @@ public class EdenPortalBlockEntity extends BlockEntity {
 		((EdenPortalBlockEntity) entity).ticks++;
 	}
 	
-	@Environment(EnvType.CLIENT)
+	@OnlyIn(Dist.CLIENT)
 	public long getTicks() {
 		return ticks;
 	}

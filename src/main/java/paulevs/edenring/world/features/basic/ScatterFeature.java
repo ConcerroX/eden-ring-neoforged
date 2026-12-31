@@ -40,7 +40,7 @@ public class ScatterFeature extends DefaultFeature {
 				pos.setY(center.getY() + y);
 				if (level.getBlockState(pos).isFaceSturdy(level, pos, Direction.UP)) {
 					pos.setY(pos.getY() + 1);
-					if (level.getBlockState(pos).isAir() && block.canSurvive(state, level, pos)) {
+					if (level.getBlockState(pos).isAir() && state.canSurvive(level, pos)) {
 						placeBlock(level, pos, state);
 						break;
 					}

@@ -1,7 +1,7 @@
 package paulevs.edenring.items;
 
-import net.fabricmc.api.EnvType;
-import net.fabricmc.api.Environment;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
 import net.minecraft.client.Minecraft;
 import net.minecraft.stats.Stats;
 import net.minecraft.world.InteractionHand;
@@ -28,7 +28,7 @@ public class GuideBookItem extends ModelProviderItem {
 		return InteractionResultHolder.sidedSuccess(itemStack, level.isClientSide());
 	}
 
-	@Environment(EnvType.CLIENT)
+	@OnlyIn(Dist.CLIENT)
 	private void openClientScreen() {
 		Minecraft minecraft = Minecraft.getInstance();
 		minecraft.setScreen(new GuideBookScreen());

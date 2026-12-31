@@ -5,8 +5,8 @@ import org.joml.Matrix4f;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
-import net.fabricmc.api.EnvType;
-import net.fabricmc.api.Environment;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -22,7 +22,7 @@ import paulevs.edenring.entities.EdenPainting;
 import paulevs.edenring.paintings.PaintingColorProvider;
 import paulevs.edenring.paintings.PaintingInfo;
 
-@Environment(value= EnvType.CLIENT)
+@OnlyIn(Dist.CLIENT)
 public class EdenPaintingRenderer extends EntityRenderer<EdenPainting> {
 	private static final MutableBlockPos POS = new MutableBlockPos();
 	private static final int WHITE = 0xFFFFFF;

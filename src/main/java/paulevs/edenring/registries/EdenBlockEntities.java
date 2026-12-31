@@ -1,19 +1,22 @@
 package paulevs.edenring.registries;
 
-import net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder;
-import net.minecraft.core.Registry;
-import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredRegister;
 import paulevs.edenring.EdenRing;
 import paulevs.edenring.blocks.entities.EdenPortalBlockEntity;
 
 public class EdenBlockEntities {
-	public final static BlockEntityType<EdenPortalBlockEntity> EDEN_PORTAL = register("eden_portal", FabricBlockEntityTypeBuilder.create(EdenPortalBlockEntity::new, EdenBlocks.PORTAL_CENTER));
-	
-	private static <T extends BlockEntity> BlockEntityType<T> register(String id, FabricBlockEntityTypeBuilder<T> builder) {
-		return Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, EdenRing.makeID(id), builder.build(null));
+	private static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES = DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, EdenRing.MOD_ID);
+
+	public final static DeferredHolder<BlockEntityType<?>, BlockEntityType<EdenPortalBlockEntity>> EDEN_PORTAL = BLOCK_ENTITIES.register(
+			"eden_portal",
+			() -> BlockEntityType.Builder.of(EdenPortalBlockEntity::new, EdenBlocks.PORTAL_CENTER).build(null)
+	);
+
+	public static void init(IEventBus modBus) {
+		BLOCK_ENTITIES.register(modBus);
 	}
-	
-	public static void init() {}
 }

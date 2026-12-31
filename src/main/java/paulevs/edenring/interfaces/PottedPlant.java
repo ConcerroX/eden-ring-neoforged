@@ -1,7 +1,7 @@
 package paulevs.edenring.interfaces;
 
-import net.fabricmc.api.EnvType;
-import net.fabricmc.api.Environment;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
 import net.minecraft.world.level.block.Block;
 
 public interface PottedPlant {
@@ -11,7 +11,7 @@ public interface PottedPlant {
         return true;
     }
 
-    @Environment(EnvType.CLIENT)
+    @OnlyIn(Dist.CLIENT)
     default String getPottedState() {
         return "";
     }

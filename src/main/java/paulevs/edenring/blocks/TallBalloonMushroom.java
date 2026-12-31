@@ -2,8 +2,8 @@ package paulevs.edenring.blocks;
 
 import com.google.common.collect.Lists;
 import com.google.common.collect.Maps;
-import net.fabricmc.api.EnvType;
-import net.fabricmc.api.Environment;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
 import net.minecraft.client.renderer.block.model.BlockModel;
 import net.minecraft.client.resources.model.ModelResourceLocation;
 import net.minecraft.client.resources.model.UnbakedModel;
@@ -93,7 +93,7 @@ public class TallBalloonMushroom extends BasePlantBlock implements RuntimeBlockM
 		return result;
 	}
 	
-	@Environment(EnvType.CLIENT)
+	@OnlyIn(Dist.CLIENT)
 	public UnbakedModel getModelVariant(ModelResourceLocation stateId, BlockState blockState, Map<ResourceLocation, UnbakedModel> modelCache) {
 		String modId = stateId.id().getNamespace();
 		String name = stateId.id().getPath();
@@ -111,7 +111,7 @@ public class TallBalloonMushroom extends BasePlantBlock implements RuntimeBlockM
 	}
 	
 	@Override
-	@Environment(EnvType.CLIENT)
+	@OnlyIn(Dist.CLIENT)
 	public BlockModel getItemModel(ResourceLocation itemID) {
 		return ModelsHelper.createBlockItem(EdenRing.makeID(itemID.getPath() + "_3"));
 	}
