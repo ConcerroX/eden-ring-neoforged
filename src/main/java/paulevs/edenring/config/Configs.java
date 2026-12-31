@@ -12,6 +12,7 @@ public class Configs {
     public static final EdenPathConfig GENERATOR = new EdenPathConfig(EdenRing.MOD_ID, "generator");
     public static final EdenPathConfig ITEMS = new EdenPathConfig(EdenRing.MOD_ID, "items");
     public static final EdenPathConfig RECIPES = new EdenPathConfig(EdenRing.MOD_ID, "recipes");
+    public static final EdenConfig MAIN = new EdenConfig();
 
     public static final EdenClientConfig CLIENT_CONFIG = new EdenClientConfig();
 
@@ -20,6 +21,7 @@ public class Configs {
         GENERATOR.saveChanges();
         ITEMS.saveChanges();
         RECIPES.saveChanges();
+        MAIN.saveChanges();
 
         if (BCLib.isClient()) {
             CLIENT_CONFIG.saveChanges();

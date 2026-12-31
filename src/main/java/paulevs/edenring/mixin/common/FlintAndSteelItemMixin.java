@@ -13,12 +13,16 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import paulevs.edenring.EdenRing;
+import paulevs.edenring.config.Configs;
 import paulevs.edenring.world.EdenPortal;
 
 @Mixin(FlintAndSteelItem.class)
 public class FlintAndSteelItemMixin {
 	@Inject(method = "useOn", at = @At("HEAD"), cancellable = true)
 	private void eden_portalOpen(UseOnContext useOnContext, CallbackInfoReturnable<InteractionResult> info) {
+		if (!Configs.MAIN.portalCreation()) {
+			return;
+		}
 		if (useOnContext.getClickedFace() == Direction.UP) {
 			BlockPos pos = useOnContext.getClickedPos();
 			Level level = useOnContext.getLevel();

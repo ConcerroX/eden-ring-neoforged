@@ -21,6 +21,7 @@ import net.minecraft.world.level.portal.DimensionTransition;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import paulevs.edenring.EdenRing;
+import paulevs.edenring.config.Configs;
 import paulevs.edenring.interfaces.EdenPortable;
 import paulevs.edenring.registries.EdenBlockEntities;
 import paulevs.edenring.registries.EdenFeatures;
@@ -96,6 +97,9 @@ public class EdenPortalBlockEntity extends BlockEntity {
 		
 		MutableBlockPos preExit = getExit(destination, blockPos);
 		if (preExit == null) {
+			if (!Configs.MAIN.portalCreation()) {
+				return;
+			}
 			preExit = blockPos.mutable();
 			getLand(destination, preExit);
 			if (preExit.getY() == 130 && destination.getBlockState(preExit.below(2)).isAir()) {
