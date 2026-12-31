@@ -1,6 +1,0 @@
-{
-  "parent": "bclib:block/ladder",
-  "textures": {
-    "texture": "edenring:block/balloon_mushroom_ladder"
-  }
-}

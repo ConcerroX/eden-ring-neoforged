@@ -1,8 +1,0 @@
-{
-  "parent": "wover:block/composter",
-  "textures": {
-    "bottom": "edenring:block/auritis_composter_bottom",
-    "side": "edenring:block/auritis_composter_side",
-    "top": "edenring:block/auritis_composter_top"
-  }
-}

@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/stairs",
-  "textures": {
-    "bottom": "edenring:block/pulse_tree_planks",
-    "side": "edenring:block/pulse_tree_planks",
-    "top": "edenring:block/pulse_tree_planks"
-  }
-}

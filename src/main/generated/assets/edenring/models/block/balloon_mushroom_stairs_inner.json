@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/inner_stairs",
-  "textures": {
-    "bottom": "edenring:block/balloon_mushroom_planks",
-    "side": "edenring:block/balloon_mushroom_planks",
-    "top": "edenring:block/balloon_mushroom_planks"
-  }
-}

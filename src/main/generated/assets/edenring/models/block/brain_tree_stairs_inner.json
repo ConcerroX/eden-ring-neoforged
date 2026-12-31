@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/inner_stairs",
-  "textures": {
-    "bottom": "edenring:block/brain_tree_planks",
-    "side": "edenring:block/brain_tree_planks",
-    "top": "edenring:block/brain_tree_planks"
-  }
-}
