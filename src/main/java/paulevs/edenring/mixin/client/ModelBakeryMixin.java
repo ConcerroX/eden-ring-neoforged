@@ -18,6 +18,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import org.betterx.bclib.client.BCLibClient;
 import org.betterx.bclib.interfaces.ItemModelProvider;
 import org.betterx.bclib.interfaces.RuntimeBlockModelProvider;
+import paulevs.edenring.EdenRing;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -32,12 +33,12 @@ import java.util.Map;
 
 @Mixin(ModelBakery.class)
 public abstract class ModelBakeryMixin {
+	@Unique
+	private static final ResourceLocation RUNTIME_MODELS_MARKER = ResourceLocation.fromNamespaceAndPath(EdenRing.MOD_ID, "runtime_models_marker");
+
 	@Shadow @Final private Map<ResourceLocation, UnbakedModel> unbakedCache;
 	@Shadow @Final private Map<ModelResourceLocation, UnbakedModel> topLevelModels;
 	@Shadow @Final private UnbakedModel missingModel;
-
-	@Unique
-    private boolean edenring$runtimeModelsPrepared;
 
 	@Shadow
 	abstract UnbakedModel getModel(ResourceLocation location);
@@ -47,7 +48,8 @@ public abstract class ModelBakeryMixin {
 
 	@Inject(method = "getModel", at = @At("HEAD"), cancellable = true)
 	private void edenring$runtimeModel(ResourceLocation location, CallbackInfoReturnable<UnbakedModel> cir) {
-		this.edenring$prepareRuntimeModels();
+		if (!this.unbakedCache.containsKey(RUNTIME_MODELS_MARKER))
+			this.edenring$prepareRuntimeModels();
 		UnbakedModel cached = this.unbakedCache.get(location);
 		if (cached != null) {
 			cir.setReturnValue(cached);
@@ -92,21 +94,26 @@ public abstract class ModelBakeryMixin {
 
 	@Unique
     private void edenring$prepareRuntimeModels() {
-		if (this.edenring$runtimeModelsPrepared) {
-			return;
-		}
-		this.edenring$runtimeModelsPrepared = true;
+		this.unbakedCache.put(RUNTIME_MODELS_MARKER, this.missingModel);
 		for (Block block : BuiltInRegistries.BLOCK) {
 			if (!(block instanceof RuntimeBlockModelProvider provider)) {
 				continue;
 			}
 			ResourceLocation blockId = BuiltInRegistries.BLOCK.getKey(block);
-			if (edenring$hasStaticBlockState(blockId)) {
-				continue;
+			if (!edenring$hasStaticBlockState(blockId)) {
+				for (BlockState state : block.getStateDefinition().getPossibleStates()) {
+					ModelResourceLocation stateId = BlockModelShaper.stateToModelLocation(blockId, state);
+					provider.getModelVariant(stateId, state, this.unbakedCache);
+				}
 			}
-			for (BlockState state : block.getStateDefinition().getPossibleStates()) {
-				ModelResourceLocation stateId = BlockModelShaper.stateToModelLocation(blockId, state);
-				provider.getModelVariant(stateId, state, this.unbakedCache);
+			if (!edenring$hasStaticItemModel(blockId)) {
+				ResourceLocation itemLocation = blockId.withPrefix("item/");
+				if (!this.unbakedCache.containsKey(itemLocation)) {
+					BlockModel itemModel = provider.getItemModel(blockId);
+					if (itemModel != null) {
+						this.unbakedCache.put(itemLocation, itemModel);
+					}
+				}
 			}
 		}
 	}
